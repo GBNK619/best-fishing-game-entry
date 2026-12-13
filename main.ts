@@ -1,3 +1,6 @@
+// Tideledger — a dawn-to-dusk fishing day across three spots, chasing 18 species.
+// Cast, hook, and reel through the light; every catch is weighed, priced, and logged.
+// At dusk the ledger closes and this entry hands its dossier in for judging.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
