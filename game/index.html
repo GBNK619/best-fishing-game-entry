@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideledger — 18 species, 4 spots, 3 baits, one dawn-to-dusk day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scaleWrap">
+  <div id="stage">
+    <section id="sceneWrap">
+      <canvas id="cv" width="880" height="800"></canvas>
+
+      <div id="titleBlock">
+        <h1 id="gameTitle">TIDELEDGER</h1>
+        <p id="subtitle">18 species · 4 spots · 3 baits · 14 casts, dawn to dusk</p>
+      </div>
+
+      <div id="hudBar">
+        <div class="hudPill"><span class="hudLabel">CASTS LEFT</span><span class="hudNum" id="hudCasts">14/14</span></div>
+        <div class="hudPill"><span class="hudLabel">FISH</span><span class="hudNum" id="hudFish">0</span></div>
+        <div class="hudPill"><span class="hudLabel">TOTAL</span><span class="hudNum" id="hudKg">0.0 kg</span></div>
+        <div class="hudPill gold"><span class="hudLabel">COINS</span><span class="hudNum" id="hudCoins">60</span></div>
+        <div class="hudPill"><span class="hudLabel">SPECIES</span><span class="hudNum" id="hudSpecies">0/18</span></div>
+        <div class="hudPill"><span class="hudLabel">SEED</span><span class="hudNum" id="hudSeed">7</span></div>
+      </div>
+
+      <div id="promptBar">Hold <b>SPACE</b> or press the water to charge your cast — release to throw.</div>
+
+      <div id="catchCard" class="hidden">
+        <div id="catchRarity">RARE</div>
+        <canvas id="catchFish" width="340" height="150"></canvas>
+        <div id="catchName">Golden Koi</div>
+        <div id="catchStats">2.40 kg · worth 95 coins</div>
+        <div id="catchStamp" class="hidden">NEW SPECIES!</div>
+        <button id="catchBtn" class="bigBtn">Keep it — next cast (Space)</button>
+      </div>
+
+      <div id="endPanel" class="hidden">
+        <div id="endGrade">A</div>
+        <h2>Dusk. The ledger closes.</h2>
+        <div id="endStats"></div>
+        <div id="endGrid"></div>
+        <button id="againBtn" class="bigBtn">Fish another day (R)</button>
+      </div>
+
+      <div id="helpOverlay" class="hidden">
+        <h2>How to fish</h2>
+        <ul>
+          <li><b>1–4</b> choose a spot · <b>Q / W / E</b> choose bait</li>
+          <li><b>← →</b> or mouse aims · hold <b>Space</b>/mouse to charge, release to cast</li>
+          <li>Land inside the dashed ring to boost rare fish</li>
+          <li>When <b>!</b> splashes, press <b>Space</b>/click fast to hook</li>
+          <li>Hold to reel, release to ease tension — red tension snaps the line</li>
+          <li>Sell your basket, buy bait and line upgrades in the shop</li>
+          <li><b>H</b> help · <b>M</b> mute · <b>R</b> restart · 14 casts, dawn to dusk</li>
+        </ul>
+        <button id="helpBtn" class="bigBtn">Back to the water (H)</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div id="clockRow">
+        <div><div class="panelLabel">TIME OF DAY</div><div id="clockText">Dawn · 05:40</div></div>
+        <div id="basketBox"><div class="panelLabel">BASKET</div><div id="basketText">0 fish · 0 coins</div></div>
+      </div>
+
+      <div class="panelLabel">FISHING SPOT <span class="keys">keys 1–4</span></div>
+      <div id="spotTabs"></div>
+
+      <div class="panelLabel">BAIT <span class="keys">keys Q W E</span></div>
+      <div id="baitTabs"></div>
+
+      <div class="panelLabel">SHOP</div>
+      <div id="shopRow">
+        <button id="sellBtn" class="shopBtn">Sell basket<br><b id="sellVal">+0 coins</b></button>
+        <button id="lineBtn" class="shopBtn">Stronger line<br><b id="lineVal">80 coins</b></button>
+        <button id="helpOpen" class="shopBtn small">? Help</button>
+        <button id="muteBtn" class="shopBtn small">♪ Sound on</button>
+      </div>
+
+      <div class="panelLabel">COLLECTION LOG <span class="keys" id="logCount">0 / 18 species</span></div>
+      <div id="logList"></div>
+      <div id="footNote">Every cast counted. Seed shown top-left; add <b>?seed=N</b> to replay a day.</div>
+    </aside>
+  </div>
+</div>
+<script src="src/data.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
