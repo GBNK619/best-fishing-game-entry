@@ -51,3 +51,5 @@ Fish are drawn from per-species color/pattern/shape data rather than sprites.
 The seeded RNG (mulberry32, seed shown on screen) makes any day replayable.
 No scores, rankings, or playtest results are claimed here — the game is the
 evidence.
+
+Validation: 4 deterministic screenshots rendered headless at 1280x800 (start/play/return/end, seed 7), each under 256 KiB; MAKEFUN_OUTPUT_DIR dossier build verified locally before submission.
